@@ -1,0 +1,5348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color"
+      content="#07111f">
+
+<title>
+الكتلوج الهندسي Ultimate
+</title>
+
+
+<style>
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
+*{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    margin:0;
+
+    background:#07111f;
+
+    color:#eef5ff;
+
+    font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Tahoma,
+    Arial,
+    sans-serif;
+
+}
+
+
+button,
+input,
+select{
+
+    font-family:inherit;
+
+}
+
+
+.container{
+
+    width:100%;
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:12px;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+header{
+
+    background:
+    linear-gradient(
+        135deg,
+        #102a4b,
+        #173e70
+    );
+
+    padding:25px 12px;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:100;
+
+    border-bottom:
+    1px solid #2b4568;
+
+    box-shadow:
+    0 5px 25px rgba(0,0,0,.35);
+
+}
+
+
+header h1{
+
+    margin:0;
+
+    font-size:28px;
+
+}
+
+
+.subtitle{
+
+    margin-top:6px;
+
+    color:#a9bdd5;
+
+}
+
+
+/* =====================================================
+   CARDS
+===================================================== */
+
+.card{
+
+    background:#101d30;
+
+    border:
+    1px solid #29425f;
+
+    border-radius:20px;
+
+    padding:18px;
+
+    margin-bottom:16px;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,.15);
+
+}
+
+
+/* =====================================================
+   SELECTORS
+===================================================== */
+
+.selection{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:12px;
+
+}
+
+
+label{
+
+    display:block;
+
+    color:#9fb2c9;
+
+    font-size:13px;
+
+    margin-bottom:7px;
+
+}
+
+
+select,
+input{
+
+    width:100%;
+
+    height:48px;
+
+    background:#081524;
+
+    color:white;
+
+    border:
+    1px solid #35516f;
+
+    border-radius:12px;
+
+    padding:0 12px;
+
+    font-size:15px;
+
+    outline:none;
+
+}
+
+
+select:focus,
+input:focus{
+
+    border-color:#5fa5ff;
+
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+
+    background:
+    linear-gradient(
+        135deg,
+        #173b64,
+        #102641
+    );
+
+    border:
+    1px solid #31567d;
+
+    border-radius:18px;
+
+    padding:20px;
+
+    margin-bottom:16px;
+
+}
+
+
+.hero h2{
+
+    margin:0 0 6px;
+
+    font-size:25px;
+
+}
+
+
+.muted{
+
+    color:#9bb0c9;
+
+}
+
+
+/* =====================================================
+   STATS
+===================================================== */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:10px;
+
+    margin-top:16px;
+
+}
+
+
+.stat{
+
+    background:#091728;
+
+    border:
+    1px solid #2a4562;
+
+    border-radius:14px;
+
+    padding:14px;
+
+    text-align:center;
+
+}
+
+
+.stat b{
+
+    display:block;
+
+    color:#76aeff;
+
+    font-size:23px;
+
+    margin-bottom:5px;
+
+}
+
+
+/* =====================================================
+   TABS
+===================================================== */
+
+.tabs{
+
+    display:flex;
+
+    gap:8px;
+
+    overflow-x:auto;
+
+    padding-bottom:2px;
+
+}
+
+
+.tabs button{
+
+    width:auto;
+
+    white-space:nowrap;
+
+    border:0;
+
+    border-radius:12px;
+
+    padding:11px 16px;
+
+    background:#101d30;
+
+    color:#aac0d9;
+
+    border:
+    1px solid #304b69;
+
+    cursor:pointer;
+
+}
+
+
+.tabs button.active{
+
+    background:#2865a5;
+
+    color:white;
+
+    border-color:#6ca8f5;
+
+}
+
+
+/* =====================================================
+   PAGES
+===================================================== */
+
+.page{
+
+    display:block;
+
+}
+
+
+.page.hidden{
+
+    display:none;
+
+}
+
+
+/* =====================================================
+   SYSTEM CARDS
+===================================================== */
+
+.systems{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:15px;
+
+}
+
+
+.system{
+
+    background:#15253b;
+
+    border:
+    1px solid #2c4765;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+
+.system:hover{
+
+    transform:
+    translateY(-3px);
+
+    border-color:#6ca8f5;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,.25);
+
+}
+
+
+.system img{
+
+    width:100%;
+
+    height:170px;
+
+    object-fit:cover;
+
+    display:block;
+
+    background:#0b1727;
+
+}
+
+
+.system-info{
+
+    padding:15px;
+
+}
+
+
+.system-info h3{
+
+    margin:0 0 6px;
+
+    font-size:19px;
+
+}
+
+
+.system-count{
+
+    color:#91a8c2;
+
+    font-size:13px;
+
+    margin-top:4px;
+
+}
+
+
+/* =====================================================
+   ITEMS
+===================================================== */
+
+.parts,
+.diag,
+.codes{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:12px;
+
+    margin-top:14px;
+
+}
+
+
+.item{
+
+    background:#15253b;
+
+    border:
+    1px solid #2c4765;
+
+    border-radius:16px;
+
+    padding:16px;
+
+    cursor:pointer;
+
+    transition:.15s;
+
+}
+
+
+.item:hover{
+
+    transform:
+    translateY(-2px);
+
+    border-color:#6ca8f5;
+
+}
+
+
+.item:active{
+
+    transform:
+    scale(.98);
+
+}
+
+
+.icon{
+
+    font-size:28px;
+
+    margin-bottom:8px;
+
+}
+
+
+.small{
+
+    color:#91a8c2;
+
+    font-size:12px;
+
+    margin-top:6px;
+
+}
+
+
+/* =====================================================
+   DETAILS
+===================================================== */
+
+.hidden{
+
+    display:none !important;
+
+}
+
+
+.detail-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:12px;
+
+}
+
+
+.box{
+
+    background:#091728;
+
+    border:
+    1px solid #29435f;
+
+    border-radius:15px;
+
+    padding:16px;
+
+}
+
+
+.box h3{
+
+    margin:
+    0 0 8px;
+
+    color:#75adff;
+
+    font-size:15px;
+
+}
+
+
+.box p{
+
+    margin:0;
+
+    line-height:1.9;
+
+}
+
+
+/* =====================================================
+   DIAGNOSIS
+===================================================== */
+
+.step{
+
+    display:flex;
+
+    gap:12px;
+
+    margin:10px 0;
+
+    background:#091728;
+
+    border:
+    1px solid #29435f;
+
+    border-radius:13px;
+
+    padding:13px;
+
+    line-height:1.8;
+
+}
+
+
+.number{
+
+    min-width:32px;
+
+    height:32px;
+
+    border-radius:50%;
+
+    background:#2865a5;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.action{
+
+    width:auto;
+
+    border:0;
+
+    border-radius:11px;
+
+    padding:11px 15px;
+
+    color:white;
+
+    background:#2865a5;
+
+    cursor:pointer;
+
+}
+
+
+.danger{
+
+    background:#71343a;
+
+}
+
+
+.success{
+
+    background:#28654d;
+
+}
+
+
+/* =====================================================
+   MAINTENANCE
+===================================================== */
+
+.maintenance-form{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:12px;
+
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer{
+
+    text-align:center;
+
+    color:#71869f;
+
+    padding:30px;
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:850px){
+
+    .selection,
+    .maintenance-form{
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+    }
+
+    .systems,
+    .parts,
+    .diag,
+    .codes{
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+    }
+
+    .stats{
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+    }
+
+}
+
+
+@media(max-width:550px){
+
+    .selection,
+    .maintenance-form,
+    .systems,
+    .parts,
+    .diag,
+    .codes,
+    .detail-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    header h1{
+
+        font-size:23px;
+
+    }
+
+    .system img{
+
+        height:200px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<div class="container">
+
+<h1>
+🚗 الكتلوج الهندسي Ultimate
+</h1>
+
+<div class="subtitle">
+
+سيارات • قطع • أنظمة • تشخيص • OBD • صيانة
+
+</div>
+
+</div>
+
+</header>
+
+
+<main class="container">
+
+
+<!-- =====================================================
+     CAR SELECTOR
+===================================================== -->
+
+<section class="card">
+
+<div class="selection">
+
+
+<div>
+
+<label>
+الشركة
+</label>
+
+<select id="make"></select>
+
+</div>
+
+
+<div>
+
+<label>
+الموديل
+</label>
+
+<select id="model"></select>
+
+</div>
+
+
+<div>
+
+<label>
+السنة
+</label>
+
+<select id="year"></select>
+
+</div>
+
+
+<div>
+
+<label>
+المحرك
+</label>
+
+<select id="engine"></select>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CAR INFO
+===================================================== -->
+
+<section class="hero">
+
+<h2 id="carTitle">
+الكتلوج الهندسي
+</h2>
+
+<div
+id="carSubtitle"
+class="muted">
+</div>
+
+
+<div class="stats">
+
+
+<div class="stat">
+
+<b id="partsCount">
+0
+</b>
+
+قطعة
+
+</div>
+
+
+<div class="stat">
+
+<b id="systemsCount">
+0
+</b>
+
+نظام
+
+</div>
+
+
+<div class="stat">
+
+<b id="codesCount">
+0
+</b>
+
+كود OBD
+
+</div>
+
+
+<div class="stat">
+
+<b id="maintenanceCount">
+0
+</b>
+
+صيانة
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     TABS
+===================================================== -->
+
+<section class="card">
+
+<div class="tabs">
+
+
+<button
+class="active"
+data-page="catalog">
+
+🔧 الكتالوج
+
+</button>
+
+
+<button
+data-page="diagnosis">
+
+🧠 التشخيص
+
+</button>
+
+
+<button
+data-page="obd">
+
+💻 OBD-II
+
+</button>
+
+
+<button
+data-page="specifications">
+
+📐 المواصفات
+
+</button>
+
+
+<button
+data-page="maintenance">
+
+🛠️ الصيانة
+
+</button>
+
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CATALOG
+===================================================== -->
+
+<section
+id="catalog"
+class="page">
+
+
+<div class="card">
+
+<h2>
+🧩 أنظمة السيارة
+</h2>
+
+<p class="muted">
+اضغط على النظام لعرض القطع.
+</p>
+
+
+<div
+id="systems"
+class="systems">
+</div>
+
+</div>
+
+
+<div class="card">
+
+<input
+id="partSearch"
+placeholder="🔍 ابحث عن قطعة أو نظام..."
+>
+
+
+<div
+id="parts"
+class="parts">
+</div>
+
+</div>
+
+
+<div
+id="partDetail"
+class="card hidden">
+</div>
+
+
+</section>
+
+
+<!-- =====================================================
+     DIAGNOSIS
+===================================================== -->
+
+<section
+id="diagnosis"
+class="page hidden">
+
+
+<div
+id="diagnosisList"
+class="card">
+
+<h2>
+🧠 تشخيص الأعطال
+</h2>
+
+<p class="muted">
+اختر المشكلة التي تواجهك.
+</p>
+
+
+<div
+id="diag"
+class="diag">
+</div>
+
+</div>
+
+
+<div
+id="diagnosisDetail"
+class="card hidden">
+</div>
+
+
+</section>
+
+
+<!-- =====================================================
+     OBD
+===================================================== -->
+
+<section
+id="obd"
+class="page hidden">
+
+
+<div
+id="obdList"
+class="card">
+
+<h2>
+💻 أكواد OBD-II
+</h2>
+
+
+<input
+id="obdSearch"
+placeholder="🔍 اكتب كود مثل P0300"
+>
+
+
+<div
+id="codes"
+class="codes">
+</div>
+
+</div>
+
+
+<div
+id="obdDetail"
+class="card hidden">
+</div>
+
+
+</section>
+
+
+<!-- =====================================================
+     SPECIFICATIONS
+===================================================== -->
+
+<section
+id="specifications"
+class="page hidden">
+
+
+<div class="card">
+
+<h2>
+📐 مواصفات السيارة المختارة
+</h2>
+
+
+<div
+id="specificationBoxes"
+class="detail-grid">
+</div>
+
+</div>
+
+
+</section>
+
+
+<!-- =====================================================
+     MAINTENANCE
+===================================================== -->
+
+<section
+id="maintenance"
+class="page hidden">
+
+
+<div class="card">
+
+<h2>
+🛠️ سجل الصيانة
+</h2>
+
+
+<div class="maintenance-form">
+
+
+<div>
+
+<label>
+نوع الصيانة
+</label>
+
+<input
+id="maintenanceType"
+placeholder="مثال: تغيير زيت"
+>
+
+</div>
+
+
+<div>
+
+<label>
+الكيلومترات
+</label>
+
+<input
+id="maintenanceKm"
+type="number"
+placeholder="150000"
+>
+
+</div>
+
+
+<div>
+
+<label>
+التاريخ
+</label>
+
+<input
+id="maintenanceDate"
+type="date"
+>
+
+</div>
+
+
+<div
+style="
+display:flex;
+align-items:end;
+">
+
+<button
+id="addMaintenance"
+class="success"
+style="width:100%"
+>
+
+إضافة
+
+</button>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div id="maintenanceList">
+</div>
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+<footer>
+
+الكتلوج الهندسي Ultimate 🚗🔧
+
+</footer>
+
+
+
+<script>
+
+
+/* =====================================================
+   SYSTEM IMAGES
+===================================================== */
+
+const SYSTEM_IMAGES = {
+
+    "المحرك":
+    "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1000&q=85",
+
+    "التبريد":
+    "https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=1000&q=85",
+
+    "الفرامل":
+    "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1000&q=85",
+
+    "التعليق":
+    "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85",
+
+    "الكهرباء":
+    "https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=1000&q=85",
+
+    "الوقود":
+    "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=85",
+
+    "العادم":
+    "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85",
+
+    "ناقل الحركة":
+    "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1000&q=85"
+
+};
+
+
+/* =====================================================
+   GENERIC PARTS
+===================================================== */
+
+const GENERIC_PARTS = [
+
+[
+"المحرك",
+"🔩",
+"البواجي",
+"رأس المحرك",
+"إشعال خليط الوقود والهواء",
+"تفتفة، صعوبة تشغيل، ضعف عزم",
+"فحص الفجوة والأقطاب وحالة البوجي",
+"الكويلات والبخاخات",
+"حسب مواصفة المصنع"
+],
+
+[
+"المحرك",
+"⚡",
+"كويل الإشعال",
+"فوق البواجي",
+"توليد جهد الشرارة",
+"تقطيع ورجفة",
+"فحص الكويل وقراءة الأكواد",
+"البواجي وECU",
+"حسب مواصفة المصنع"
+],
+
+[
+"المحرك",
+"📡",
+"حساس الكرنك",
+"قرب عمود الكرنك",
+"تحديد سرعة وموقع الكرنك",
+"عدم تشغيل أو تقطيع",
+"فحص RPM والإشارة والأكواد",
+"حساس الكامة وECU",
+"حسب مواصفة المصنع"
+],
+
+[
+"المحرك",
+"📡",
+"حساس الكامة",
+"رأس المحرك",
+"تحديد موضع الكامة",
+"صعوبة تشغيل وتقطيع",
+"فحص الإشارة والتوصيلات",
+"حساس الكرنك وECU",
+"حسب مواصفة المصنع"
+],
+
+[
+"المحرك",
+"💨",
+"بوابة الهواء",
+"مجمع السحب",
+"تنظيم كمية الهواء",
+"تذبذب RPM وضعف الاستجابة",
+"فحص وتنظيف البوابة",
+"MAF وECU",
+"حسب المصنع"
+],
+
+[
+"المحرك",
+"💉",
+"البخاخات",
+"مجمع السحب أو رأس المحرك",
+"رش الوقود",
+"تفتفة، ضعف، صرفية عالية",
+"فحص الرش والتسريب وتصحيح الوقود",
+"مضخة الوقود وECU",
+"حسب المصنع"
+],
+
+[
+"المحرك",
+"🛢️",
+"طرمبة الزيت",
+"داخل أو أسفل المحرك",
+"تدوير الزيت والمحافظة على ضغطه",
+"لمبة الزيت أو صوت المحرك",
+"قياس ضغط الزيت",
+"فلتر الزيت ومجاري الزيت",
+"حسب المصنع"
+],
+
+[
+"المحرك",
+"🔧",
+"فلتر الهواء",
+"صندوق فلتر الهواء",
+"تنقية الهواء",
+"ضعف عزم وصرفية أعلى",
+"فحص الفلتر ومجرى الهواء",
+"MAF وThrottle",
+"حسب المصنع"
+],
+
+[
+"التبريد",
+"🌡️",
+"الثرموستات",
+"دورة سائل التبريد",
+"تنظيم حرارة المحرك",
+"ارتفاع أو انخفاض الحرارة",
+"مراقبة حرارة التشغيل",
+"الرديتر وطرمبة الماء",
+"حسب المصنع"
+],
+
+[
+"التبريد",
+"💧",
+"طرمبة الماء",
+"جانب المحرك",
+"تدوير سائل التبريد",
+"ارتفاع حرارة أو تهريب",
+"فحص التسريب والضخ",
+"الرديتر والثرموستات",
+"حسب المصنع"
+],
+
+[
+"التبريد",
+"❄️",
+"الرديتر",
+"مقدمة السيارة",
+"تبريد سائل المحرك",
+"ارتفاع حرارة أو تهريب",
+"فحص الضغط والتسريب",
+"المروحة والثرموستات",
+"حسب المصنع"
+],
+
+[
+"التبريد",
+"🌀",
+"مروحة الرديتر",
+"خلف أو أمام الرديتر",
+"زيادة تدفق الهواء",
+"ارتفاع الحرارة عند الوقوف",
+"فحص الفيوز والريليه والمروحة",
+"ECU وحساس الحرارة",
+"حسب المصنع"
+],
+
+[
+"الفرامل",
+"🛑",
+"فحمات الفرامل",
+"داخل الكليبر",
+"إيقاف السيارة بالاحتكاك",
+"صرير أو ضعف الفرامل",
+"فحص السماكة والسطح",
+"الهوب والكليبر",
+"حسب المصنع"
+],
+
+[
+"الفرامل",
+"⭕",
+"هوب الفرامل",
+"خلف العجلة",
+"سطح الاحتكاك للفحمات",
+"رجفة أو ضجيج",
+"قياس السماكة والاعوجاج",
+"الفحمات والكليبر",
+"حسب المصنع"
+],
+
+[
+"الفرامل",
+"🔩",
+"كليبر الفرامل",
+"حول الهوب",
+"ضغط الفحمات على الهوب",
+"سحب السيارة أو حرارة عجلة",
+"فحص البستم والجلود",
+"الفحمات والهوب",
+"حسب المصنع"
+],
+
+[
+"الفرامل",
+"🧴",
+"زيت الفرامل",
+"خزان وخطوط الفرامل",
+"نقل الضغط الهيدروليكي",
+"دواسة إسفنجية أو ضعف",
+"فحص المستوى والتسريب",
+"الكليبر والمضخة الرئيسية",
+"حسب المصنع"
+],
+
+[
+"التعليق",
+"🛞",
+"المساعد",
+"عند العجلة",
+"السيطرة على حركة التعليق",
+"تمايل وارتداد",
+"فحص التهريب والخلوص",
+"المقص والسوست",
+"حسب المصنع"
+],
+
+[
+"التعليق",
+"🔩",
+"المقص",
+"بين الهيكل وحاملة العجلة",
+"تثبيت العجلة",
+"طقطقة وعدم ثبات",
+"فحص الجلود والمفاصل",
+"المساعد والمفاصل",
+"حسب المصنع"
+],
+
+[
+"الكهرباء",
+"🔋",
+"البطارية",
+"حجرة المحرك",
+"توفير طاقة التشغيل",
+"صعوبة تشغيل",
+"اختبار الجهد والحمل",
+"الدينمو والسلف",
+"حسب البطارية"
+],
+
+[
+"الكهرباء",
+"⚡",
+"الدينمو",
+"جانب المحرك",
+"شحن البطارية",
+"لمبة البطارية وضعف الكهرباء",
+"قياس جهد الشحن",
+"البطارية ومنظم الجهد",
+"حسب المصنع"
+],
+
+[
+"الكهرباء",
+"🔑",
+"السلف",
+"على المحرك",
+"تدوير المحرك عند التشغيل",
+"عدم دوران المحرك",
+"فحص البطارية والأسلاك والتيار",
+"البطارية ومفتاح التشغيل",
+"حسب المصنع"
+],
+
+[
+"الوقود",
+"⛽",
+"مضخة الوقود",
+"داخل الخزان غالباً",
+"رفع ضغط الوقود",
+"ضعف وتقطيع",
+"قياس ضغط الوقود",
+"الفلتر والبخاخات",
+"حسب المصنع"
+],
+
+[
+"الوقود",
+"🧹",
+"فلتر الوقود",
+"خط الوقود أو داخل الوحدة",
+"تنقية الوقود",
+"ضعف عزم وتقطيع",
+"فحص ضغط الوقود",
+"المضخة والبخاخات",
+"حسب المصنع"
+],
+
+[
+"العادم",
+"💨",
+"المحول الحفاز",
+"خط العادم",
+"تقليل الانبعاثات",
+"ضعف عزم وCheck Engine",
+"فحص O2 وضغط العادم",
+"حساسات O2",
+"حسب المصنع"
+],
+
+[
+"العادم",
+"📡",
+"حساس الأكسجين",
+"خط العادم",
+"قياس الأكسجين",
+"صرفية عالية وCheck Engine",
+"قراءة البيانات الحية",
+"المحول الحفاز وECU",
+"حسب المصنع"
+],
+
+[
+"ناقل الحركة",
+"⚙️",
+"ناقل الحركة",
+"بين المحرك ونظام الدفع",
+"نقل القوة وتغيير النسب",
+"نتعة أو تأخير أو انزلاق",
+"فحص الزيت والأكواد والتجربة",
+"زيت القير ووحدة التحكم",
+"حسب نوع القير"
+],
+
+[
+"ناقل الحركة",
+"🛢️",
+"زيت ناقل الحركة",
+"داخل ناقل الحركة",
+"التزييت والتبريد",
+"نتعات وحرارة وتأخير",
+"فحص المستوى والحالة",
+"فلتر القير",
+"حسب مواصفة المصنع"
+]
+
+];
+
+
+/* =====================================================
+   HELPER: MAKE MODEL YEARS + ENGINES
+===================================================== */
+
+function createModel(
+    startYear,
+    endYear,
+    engineList
+){
+
+    const data = {};
+
+    for(
+        let year = startYear;
+        year <= endYear;
+        year++
+    ){
+
+        data[String(year)] =
+            [...engineList];
+
+    }
+
+    return data;
+
+}
+
+
+/* =====================================================
+   VEHICLE DATABASE
+===================================================== */
+
+const DB = {
+
+
+Toyota: {
+
+
+Corolla:
+createModel(
+2014,
+2026,
+[
+"1.6L بنزين",
+"1.8L بنزين",
+"1.8L Hybrid"
+]
+),
+
+
+Camry:
+createModel(
+2015,
+2026,
+[
+"2.5L بنزين",
+"3.5L بنزين",
+"2.5L Hybrid"
+]
+),
+
+
+Yaris:
+createModel(
+2015,
+2026,
+[
+"1.3L بنزين",
+"1.5L بنزين"
+]
+),
+
+
+Land_Cruiser:
+createModel(
+2015,
+2026,
+[
+"4.0L بنزين",
+"4.6L بنزين",
+"5.7L بنزين",
+"3.5L Twin Turbo"
+]
+),
+
+
+Prado:
+createModel(
+2015,
+2026,
+[
+"2.7L بنزين",
+"4.0L بنزين",
+"2.8L ديزل"
+]
+),
+
+
+Hilux:
+createModel(
+2015,
+2026,
+[
+"2.7L بنزين",
+"2.4L ديزل",
+"2.8L ديزل"
+]
+),
+
+
+RAV4:
+createModel(
+2015,
+2026,
+[
+"2.0L بنزين",
+"2.5L بنزين",
+"2.5L Hybrid"
+]
+),
+
+
+Prius:
+createModel(
+2015,
+2026,
+[
+"1.8L Hybrid",
+"2.0L Hybrid"
+]
+),
+
+
+Fortuner:
+createModel(
+2015,
+2026,
+[
+"2.7L بنزين",
+"4.0L بنزين",
+"2.8L ديزل"
+]
+),
+
+
+C_HR:
+createModel(
+2017,
+2026,
+[
+"1.2L Turbo",
+"2.0L بنزين",
+"2.0L Hybrid"
+]
+),
+
+
+Avalon:
+createModel(
+2015,
+2022,
+[
+"2.5L بنزين",
+"3.5L بنزين",
+"2.5L Hybrid"
+]
+),
+
+
+Venza:
+createModel(
+2021,
+2026,
+[
+"2.5L Hybrid"
+]
+),
+
+
+Sequoia:
+createModel(
+2015,
+2026,
+[
+"5.7L V8",
+"3.5L Twin Turbo Hybrid"
+]
+),
+
+
+Tundra:
+createModel(
+2015,
+2026,
+[
+"4.6L V8",
+"5.7L V8",
+"3.5L Twin Turbo"
+]
+)
+
+},
+
+
+/* =====================================================
+   NISSAN
+===================================================== */
+
+Nissan: {
+
+
+Sunny:
+createModel(
+2015,
+2026,
+[
+"1.5L بنزين"
+]
+),
+
+
+Altima:
+createModel(
+2015,
+2026,
+[
+"2.5L بنزين",
+"3.5L بنزين",
+"2.0L Turbo"
+]
+),
+
+
+Patrol:
+createModel(
+2015,
+2026,
+[
+"4.0L بنزين",
+"5.6L بنزين",
+"3.5L Twin Turbo"
+]
+),
+
+
+Maxima:
+createModel(
+2015,
+2023,
+[
+"3.5L بنزين"
+]
+),
+
+
+Sentra:
+createModel(
+2015,
+2026,
+[
+"1.8L بنزين",
+"2.0L بنزين"
+]
+),
+
+
+X_Trail:
+createModel(
+2015,
+2026,
+[
+"2.0L بنزين",
+"2.5L بنزين",
+"e-POWER"
+]
+),
+
+
+Pathfinder:
+createModel(
+2015,
+2026,
+[
+"3.5L بنزين"
+]
+),
+
+
+Kicks:
+createModel(
+2018,
+2026,
+[
+"1.6L بنزين",
+"1.2L e-POWER"
+]
+),
+
+
+Navara:
+createModel(
+2015,
+2026,
+[
+"2.5L بنزين",
+"2.3L ديزل",
+"2.5L ديزل"
+]
+),
+
+
+Armada:
+createModel(
+2015,
+2026,
+[
+"5.6L V8"
+]
+),
+
+
+Murano:
+createModel(
+2015,
+2026,
+[
+"3.5L V6"
+]
+),
+
+
+Qashqai:
+createModel(
+2015,
+2026,
+[
+"1.2L Turbo",
+"2.0L بنزين"
+]
+),
+
+
+Juke:
+createModel(
+2015,
+2020,
+[
+"1.6L بنزين",
+"1.6L Turbo"
+]
+)
+
+},
+
+
+/* =====================================================
+   FORD
+===================================================== */
+
+Ford: {
+
+
+Fusion:
+createModel(
+2015,
+2020,
+[
+"1.5L EcoBoost",
+"2.0L EcoBoost",
+"2.5L بنزين"
+]
+),
+
+
+Focus:
+createModel(
+2015,
+2020,
+[
+"1.0L EcoBoost",
+"1.5L EcoBoost",
+"2.0L بنزين"
+]
+),
+
+
+Mustang:
+createModel(
+2015,
+2026,
+[
+"2.3L EcoBoost",
+"5.0L V8"
+]
+),
+
+
+Explorer:
+createModel(
+2015,
+2026,
+[
+"2.3L EcoBoost",
+"3.0L EcoBoost",
+"3.5L V6"
+]
+),
+
+
+Escape:
+createModel(
+2015,
+2026,
+[
+"1.5L EcoBoost",
+"2.0L EcoBoost",
+"2.5L Hybrid"
+]
+),
+
+
+Edge:
+createModel(
+2015,
+2022,
+[
+"2.0L EcoBoost",
+"2.7L EcoBoost",
+"3.5L V6"
+]
+),
+
+
+Expedition:
+createModel(
+2015,
+2026,
+[
+"3.5L EcoBoost"
+]
+),
+
+
+Ranger:
+createModel(
+2015,
+2026,
+[
+"2.3L EcoBoost",
+"2.0L ديزل",
+"2.7L EcoBoost"
+]
+),
+
+
+F_150:
+createModel(
+2015,
+2026,
+[
+"2.7L EcoBoost",
+"3.5L EcoBoost",
+"5.0L V8"
+]
+),
+
+
+Bronco:
+createModel(
+2021,
+2026,
+[
+"2.3L EcoBoost",
+"2.7L EcoBoost",
+"3.0L EcoBoost"
+]
+),
+
+
+Everest:
+createModel(
+2015,
+2026,
+[
+"2.0L Diesel",
+"3.0L Diesel"
+]
+),
+
+
+Taurus:
+createModel(
+2015,
+2019,
+[
+"2.0L EcoBoost",
+"3.5L V6"
+]
+)
+
+},
+
+
+/* =====================================================
+   GMC
+===================================================== */
+
+GMC: {
+
+
+Yukon:
+createModel(
+2015,
+2026,
+[
+"5.3L V8",
+"6.2L V8",
+"3.0L Duramax Diesel"
+]
+),
+
+
+Yukon_XL:
+createModel(
+2015,
+2026,
+[
+"5.3L V8",
+"6.2L V8",
+"3.0L Duramax Diesel"
+]
+),
+
+
+Sierra:
+createModel(
+2015,
+2026,
+[
+"4.3L V6",
+"5.3L V8",
+"6.2L V8",
+"3.0L Diesel"
+]
+),
+
+
+Terrain:
+createModel(
+2015,
+2026,
+[
+"1.5L Turbo",
+"2.0L Turbo"
+]
+),
+
+
+Acadia:
+createModel(
+2015,
+2026,
+[
+"2.5L بنزين",
+"3.6L V6",
+"2.0L Turbo"
+]
+),
+
+
+Canyon:
+createModel(
+2015,
+2026,
+[
+"2.5L بنزين",
+"3.6L V6",
+"2.8L Diesel",
+"2.7L Turbo"
+]
+),
+
+
+Hummer_EV:
+createModel(
+2022,
+2026,
+[
+"Electric"
+]
+)
+
+},
+
+
+/* =====================================================
+   MERCEDES
+===================================================== */
+
+Mercedes: {
+
+
+A_Class:
+createModel(
+2019,
+2026,
+[
+"A180",
+"A200",
+"A250",
+"A35 AMG"
+]
+),
+
+
+B_Class:
+createModel(
+2015,
+2026,
+[
+"B180",
+"B200",
+"B250"
+]
+),
+
+
+C_Class:
+createModel(
+2015,
+2026,
+[
+"C180",
+"C200",
+"C300",
+"C43 AMG"
+]
+),
+
+
+E_Class:
+createModel(
+2015,
+2026,
+[
+"E200",
+"E300",
+"E350",
+"E450"
+]
+),
+
+
+S_Class:
+createModel(
+2015,
+2026,
+[
+"S450",
+"S500",
+"S580",
+"S63 AMG"
+]
+),
+
+
+CLA:
+createModel(
+2015,
+2026,
+[
+"CLA180",
+"CLA200",
+"CLA250",
+"CLA35 AMG"
+]
+),
+
+
+CLS:
+createModel(
+2015,
+2023,
+[
+"CLS350",
+"CLS450",
+"CLS500"
+]
+),
+
+
+GLA:
+createModel(
+2015,
+2026,
+[
+"GLA180",
+"GLA200",
+"GLA250",
+"GLA35 AMG"
+]
+),
+
+
+GLB:
+createModel(
+2020,
+2026,
+[
+"GLB200",
+"GLB250",
+"GLB35 AMG"
+]
+),
+
+
+GLC:
+createModel(
+2016,
+2026,
+[
+"GLC200",
+"GLC300",
+"GLC43 AMG"
+]
+),
+
+
+GLE:
+createModel(
+2016,
+2026,
+[
+"GLE350",
+"GLE450",
+"GLE580",
+"GLE53 AMG"
+]
+),
+
+
+GLS:
+createModel(
+2017,
+2026,
+[
+"GLS450",
+"GLS580",
+"GLS600"
+]
+),
+
+
+G_Class:
+createModel(
+2015,
+2026,
+[
+"G500",
+"G550",
+"G63 AMG"
+]
+)
+
+},
+
+
+/* =====================================================
+   HYUNDAI
+===================================================== */
+
+Hyundai: {
+
+
+Accent:
+createModel(
+2015,
+2022,
+[
+"1.4L بنزين",
+"1.6L بنزين"
+]
+),
+
+
+Elantra:
+createModel(
+2015,
+2026,
+[
+"1.6L بنزين",
+"2.0L بنزين"
+]
+),
+
+
+Sonata:
+createModel(
+2015,
+2026,
+[
+"2.0L بنزين",
+"2.5L بنزين",
+"2.0L Turbo"
+]
+),
+
+
+Tucson:
+createModel(
+2015,
+2026,
+[
+"1.6L Turbo",
+"2.0L بنزين"
+]
+),
+
+
+Santa_Fe:
+createModel(
+2015,
+2026,
+[
+"2.4L بنزين",
+"2.5L Turbo",
+"2.2L Diesel"
+]
+),
+
+
+Palisade:
+createModel(
+2020,
+2026,
+[
+"3.8L V6",
+"2.2L Diesel"
+]
+),
+
+
+Creta:
+createModel(
+2016,
+2026,
+[
+"1.5L بنزين",
+"1.6L بنزين"
+]
+),
+
+
+Kona:
+createModel(
+2018,
+2026,
+[
+"1.6L Turbo",
+"2.0L بنزين"
+]
+),
+
+
+Venue:
+createModel(
+2019,
+2026,
+[
+"1.2L بنزين",
+"1.6L بنزين"
+]
+),
+
+
+i10:
+createModel(
+2015,
+2026,
+[
+"1.0L بنزين",
+"1.2L بنزين"
+]
+),
+
+
+i20:
+createModel(
+2015,
+2026,
+[
+"1.0L Turbo",
+"1.2L بنزين"
+]
+)
+
+},
+
+
+/* =====================================================
+   KIA
+===================================================== */
+
+Kia: {
+
+
+Picanto:
+createModel(
+2015,
+2026,
+[
+"1.0L بنزين",
+"1.2L بنزين"
+]
+),
+
+
+Rio:
+createModel(
+2015,
+2023,
+[
+"1.4L بنزين",
+"1.6L بنزين"
+]
+),
+
+
+Cerato:
+createModel(
+2015,
+2026,
+[
+"1.6L بنزين",
+"2.0L بنزين"
+]
+),
+
+
+K5:
+createModel(
+2021,
+2026,
+[
+"1.6L Turbo",
+"2.0L بنزين",
+"2.5L Turbo"
+]
+),
+
+
+Sportage:
+createModel(
+2015,
+2026,
+[
+"1.6L بنزين",
+"2.0L بنزين",
+"1.6L Turbo"
+]
+),
+
+
+Sorento:
+createModel(
+2015,
+2026,
+[
+"2.4L بنزين",
+"3.3L V6",
+"2.5L Turbo"
+]
+),
+
+
+Seltos:
+createModel(
+2019,
+2026,
+[
+"1.4L Turbo",
+"1.6L بنزين",
+"2.0L بنزين"
+]
+),
+
+
+Telluride:
+createModel(
+2020,
+2026,
+[
+"3.8L V6"
+]
+),
+
+
+Carnival:
+createModel(
+2015,
+2026,
+[
+"3.3L V6",
+"3.5L بنزين",
+"2.2L Diesel"
+]
+)
+
+},
+
+
+/* =====================================================
+   HONDA
+===================================================== */
+
+Honda: {
+
+
+Civic:
+createModel(
+2015,
+2026,
+[
+"1.5L Turbo",
+"2.0L بنزين"
+]
+),
+
+
+Accord:
+createModel(
+2015,
+2026,
+[
+"1.5L Turbo",
+"2.0L Turbo",
+"2.0L Hybrid"
+]
+),
+
+
+City:
+createModel(
+2015,
+2026,
+[
+"1.5L بنزين"
+]
+),
+
+
+CR_V:
+createModel(
+2015,
+2026,
+[
+"1.5L Turbo",
+"2.0L Hybrid"
+]
+),
+
+
+HR_V:
+createModel(
+2015,
+2026,
+[
+"1.5L بنزين"
+]
+),
+
+
+Pilot:
+createModel(
+2015,
+2026,
+[
+"3.5L V6"
+]
+),
+
+
+Odyssey:
+createModel(
+2015,
+2026,
+[
+"3.5L V6"
+]
+)
+
+},
+
+
+/* =====================================================
+   MITSUBISHI
+===================================================== */
+
+Mitsubishi: {
+
+
+Lancer:
+createModel(
+2015,
+2017,
+[
+"1.6L بنزين",
+"2.0L بنزين"
+]
+),
+
+
+Attrage:
+createModel(
+2015,
+2026,
+[
+"1.2L بنزين"
+]
+),
+
+
+ASX:
+createModel(
+2015,
+2024,
+[
+"1.6L بنزين",
+"2.0L بنزين"
+]
+),
+
+
+Outlander:
+createModel(
+2015,
+2026,
+[
+"2.0L بنزين",
+"2.4L بنزين",
+"2.5L بنزين"
+]
+),
+
+
+Pajero:
+createModel(
+2015,
+2021,
+[
+"3.0L V6",
+"3.5L V6",
+"3.8L V6"
+]
+),
+
+
+Eclipse_Cross:
+createModel(
+2018,
+2026,
+[
+"1.5L Turbo",
+"2.0L بنزين"
+]
+)
+
+},
+
+
+/* =====================================================
+   MAZDA
+===================================================== */
+
+Mazda: {
+
+
+Mazda_2:
+createModel(
+2015,
+2026,
+[
+"1.3L بنزين",
+"1.5L بنزين"
+]
+),
+
+
+Mazda_3:
+createModel(
+2015,
+2026,
+[
+"1.5L بنزين",
+"2.0L بنزين",
+"2.5L بنزين"
+]
+),
+
+
+Mazda_6:
+createModel(
+2015,
+2021,
+[
+"2.0L بنزين",
+"2.5L بنزين"
+]
+),
+
+
+CX_3:
+createModel(
+2015,
+2021,
+[
+"2.0L بنزين"
+]
+),
+
+
+CX_5:
+createModel(
+2015,
+2026,
+[
+"2.0L بنزين",
+"2.5L بنزين",
+"2.2L Diesel"
+]
+),
+
+
+CX_9:
+createModel(
+2016,
+2023,
+[
+"2.5L Turbo"
+]
+),
+
+
+CX_30:
+createModel(
+2020,
+2026,
+[
+"2.0L بنزين",
+"2.5L بنزين"
+]
+)
+
+},
+
+
+/* =====================================================
+   BMW
+===================================================== */
+
+BMW: {
+
+
+Series_1:
+createModel(
+2015,
+2026,
+[
+"118i",
+"120i",
+"128i"
+]
+),
+
+
+Series_3:
+createModel(
+2015,
+2026,
+[
+"320i",
+"330i",
+"340i"
+]
+),
+
+
+Series_5:
+createModel(
+2015,
+2026,
+[
+"520i",
+"530i",
+"540i"
+]
+),
+
+
+Series_7:
+createModel(
+2015,
+2026,
+[
+"730i",
+"740i",
+"750i"
+]
+),
+
+
+X1:
+createModel(
+2015,
+2026,
+[
+"sDrive18i",
+"sDrive20i"
+]
+),
+
+
+X3:
+createModel(
+2015,
+2026,
+[
+"xDrive20i",
+"xDrive30i",
+"M40i"
+]
+),
+
+
+X5:
+createModel(
+2015,
+2026,
+[
+"xDrive40i",
+"xDrive50i",
+"M50i"
+]
+),
+
+
+X6:
+createModel(
+2015,
+2026,
+[
+"xDrive40i",
+"M50i"
+]
+)
+
+},
+
+
+/* =====================================================
+   AUDI
+===================================================== */
+
+Audi: {
+
+
+A3:
+createModel(
+2015,
+2026,
+[
+"1.4 TFSI",
+"1.5 TFSI",
+"2.0 TFSI"
+]
+),
+
+
+A4:
+createModel(
+2015,
+2026,
+[
+"1.4 TFSI",
+"2.0 TFSI"
+]
+),
+
+
+A5:
+createModel(
+2015,
+2026,
+[
+"2.0 TFSI",
+"3.0 TFSI"
+]
+),
+
+
+A6:
+createModel(
+2015,
+2026,
+[
+"2.0 TFSI",
+"3.0 TFSI"
+]
+),
+
+
+A8:
+createModel(
+2015,
+2026,
+[
+"3.0 TFSI",
+"4.0 TFSI"
+]
+),
+
+
+Q3:
+createModel(
+2015,
+2026,
+[
+"1.4 TFSI",
+"2.0 TFSI"
+]
+),
+
+
+Q5:
+createModel(
+2015,
+2026,
+[
+"2.0 TFSI",
+"3.0 TFSI"
+]
+),
+
+
+Q7:
+createModel(
+2015,
+2026,
+[
+"3.0 TFSI",
+"4.0 TFSI"
+]
+),
+
+
+Q8:
+createModel(
+2019,
+2026,
+[
+"3.0 TFSI",
+"4.0 TFSI"
+]
+)
+
+},
+
+
+/* =====================================================
+   VOLKSWAGEN
+===================================================== */
+
+Volkswagen: {
+
+
+Golf:
+createModel(
+2015,
+2026,
+[
+"1.4 TSI",
+"1.5 TSI",
+"2.0 TSI"
+]
+),
+
+
+Jetta:
+createModel(
+2015,
+2026,
+[
+"1.4 TSI",
+"1.5 TSI",
+"2.0 TSI"
+]
+),
+
+
+Passat:
+createModel(
+2015,
+2022,
+[
+"1.4 TSI",
+"1.8 TSI",
+"2.0 TSI"
+]
+),
+
+
+Tiguan:
+createModel(
+2015,
+2026,
+[
+"1.4 TSI",
+"2.0 TSI"
+]
+),
+
+
+Touareg:
+createModel(
+2015,
+2026,
+[
+"3.0 TSI",
+"3.0 TDI"
+]
+),
+
+
+Polo:
+createModel(
+2015,
+2026,
+[
+"1.0 TSI",
+"1.2 TSI",
+"1.4 TSI"
+]
+),
+
+
+T_Roc:
+createModel(
+2018,
+2026,
+[
+"1.0 TSI",
+"1.5 TSI",
+"2.0 TSI"
+]
+)
+
+},
+
+
+/* =====================================================
+   LEXUS
+===================================================== */
+
+Lexus: {
+
+
+IS:
+createModel(
+2015,
+2026,
+[
+"2.0L Turbo",
+"3.5L V6"
+]
+),
+
+
+ES:
+createModel(
+2015,
+2026,
+[
+"2.5L بنزين",
+"3.5L V6",
+"2.5L Hybrid"
+]
+),
+
+
+LS:
+createModel(
+2015,
+2026,
+[
+"3.5L V6",
+"4.6L V8"
+]
+),
+
+
+NX:
+createModel(
+2015,
+2026,
+[
+"2.0L Turbo",
+"2.5L Hybrid"
+]
+),
+
+
+RX:
+createModel(
+2015,
+2026,
+[
+"3.5L V6",
+"2.5L Hybrid"
+]
+),
+
+
+GX:
+createModel(
+2015,
+2026,
+[
+"4.6L V8",
+"4.0L V6"
+]
+),
+
+
+LX:
+createModel(
+2015,
+2026,
+[
+"5.7L V8",
+"3.5L Twin Turbo"
+]
+)
+
+},
+
+
+/* =====================================================
+   CHEVROLET
+===================================================== */
+
+Chevrolet: {
+
+
+Malibu:
+createModel(
+2015,
+2024,
+[
+"1.5L Turbo",
+"2.0L Turbo",
+"2.5L بنزين"
+]
+),
+
+
+Cruze:
+createModel(
+2015,
+2019,
+[
+"1.4L Turbo",
+"1.6L Diesel"
+]
+),
+
+
+Impala:
+createModel(
+2015,
+2020,
+[
+"2.5L بنزين",
+"3.6L V6"
+]
+),
+
+
+Tahoe:
+createModel(
+2015,
+2026,
+[
+"5.3L V8",
+"6.2L V8",
+"3.0L Diesel"
+]
+),
+
+
+Suburban:
+createModel(
+2015,
+2026,
+[
+"5.3L V8",
+"6.2L V8",
+"3.0L Diesel"
+]
+),
+
+
+Equinox:
+createModel(
+2015,
+2026,
+[
+"1.5L Turbo",
+"2.0L Turbo"
+]
+),
+
+
+Traverse:
+createModel(
+2015,
+2026,
+[
+"3.6L V6"
+]
+),
+
+
+Silverado:
+createModel(
+2015,
+2026,
+[
+"4.3L V6",
+"5.3L V8",
+"6.2L V8",
+"3.0L Diesel"
+]
+)
+
+},
+
+
+/* =====================================================
+   SUBARU
+===================================================== */
+
+Subaru: {
+
+
+Impreza:
+createModel(
+2015,
+2026,
+[
+"2.0L Boxer"
+]
+),
+
+
+Legacy:
+createModel(
+2015,
+2026,
+[
+"2.5L Boxer",
+"2.4L Turbo"
+]
+),
+
+
+Forester:
+createModel(
+2015,
+2026,
+[
+"2.5L Boxer",
+"2.0L Turbo"
+]
+),
+
+
+Outback:
+createModel(
+2015,
+2026,
+[
+"2.5L Boxer",
+"2.4L Turbo"
+]
+),
+
+
+Crosstrek:
+createModel(
+2015,
+2026,
+[
+"2.0L Boxer",
+"2.5L Boxer"
+]
+)
+
+}
+
+};
+
+
+/* =====================================================
+   STATE
+===================================================== */
+
+let state = {
+
+    make:"Toyota",
+
+    model:"Corolla",
+
+    year:"2015",
+
+    engine:"1.6L بنزين",
+
+    system:null
+
+};
+
+
+/* =====================================================
+   HELPERS
+===================================================== */
+
+function getModelData(){
+
+    return DB[
+        state.make
+    ][
+        state.model
+    ];
+
+}
+
+
+function getYears(){
+
+    return Object.keys(
+        getModelData()
+    );
+
+}
+
+
+function getEngines(){
+
+    return getModelData()
+        [
+            state.year
+        ] || [];
+
+}
+
+
+function getParts(){
+
+    return GENERIC_PARTS;
+
+}
+
+
+function getCodes(){
+
+    if(
+        state.make === "Toyota"
+        &&
+        state.model === "Corolla"
+    ){
+
+        return [
+
+            [
+                "P0300",
+                "تقطيع عشوائي",
+                "بواجي، كويلات، بخاخات، تسريب هواء",
+                "اقرأ Misfire ثم افحص الإشعال والوقود",
+                "متوسطة / عالية"
+            ],
+
+            [
+                "P0301",
+                "تقطيع الأسطوانة 1",
+                "بوجي أو كويل أو بخاخ",
+                "بدّل الكويل مع أسطوانة أخرى",
+                "متوسطة"
+            ],
+
+            [
+                "P0171",
+                "خليط وقود فقير",
+                "تسريب هواء أو MAF أو ضغط وقود",
+                "راقب Fuel Trim وافحص التسريب",
+                "متوسطة"
+            ],
+
+            [
+                "P0420",
+                "كفاءة المحول الحفاز منخفضة",
+                "المحول أو حساس O2 أو تسريب العادم",
+                "افحص O2 والتسريب قبل تغيير المحول",
+                "متوسطة"
+            ],
+
+            [
+                "P0335",
+                "دائرة حساس الكرنك",
+                "الحساس أو الأسلاك",
+                "افحص RPM وإشارة الحساس",
+                "عالية"
+            ]
+
+        ];
+
+    }
+
+
+    return [];
+
+}
+
+
+/* =====================================================
+   SELECT BUILDER
+===================================================== */
+
+function fillSelect(
+    id,
+    values,
+    selected
+){
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    element.innerHTML = "";
+
+
+    values.forEach(
+        value=>{
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                value;
+
+
+            option.textContent =
+                String(value)
+                    .replaceAll(
+                        "_",
+                        " "
+                    );
+
+
+            element.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+    if(
+        values.includes(
+            selected
+        )
+    ){
+
+        element.value =
+            selected;
+
+    }
+    else if(values.length){
+
+        element.value =
+            values[0];
+
+    }
+
+}
+
+
+/* =====================================================
+   LOAD MAKES
+===================================================== */
+
+function loadMakes(){
+
+    const makes =
+        Object.keys(DB);
+
+
+    fillSelect(
+        "make",
+        makes,
+        state.make
+    );
+
+
+    loadModels();
+
+}
+
+
+/* =====================================================
+   LOAD MODELS
+===================================================== */
+
+function loadModels(){
+
+    const models =
+        Object.keys(
+            DB[state.make]
+        );
+
+
+    if(
+        !DB[state.make]
+        [state.model]
+    ){
+
+        state.model =
+            models[0];
+
+    }
+
+
+    fillSelect(
+        "model",
+        models,
+        state.model
+    );
+
+
+    loadYears();
+
+}
+
+
+/* =====================================================
+   LOAD YEARS
+===================================================== */
+
+function loadYears(){
+
+    const years =
+        getYears();
+
+
+    if(
+        !years.includes(
+            String(state.year)
+        )
+    ){
+
+        state.year =
+            years[0];
+
+    }
+
+
+    fillSelect(
+        "year",
+        years,
+        String(state.year)
+    );
+
+
+    loadEngines();
+
+}
+
+
+/* =====================================================
+   LOAD ENGINES FOR YEAR
+===================================================== */
+
+function loadEngines(){
+
+    const engines =
+        getEngines();
+
+
+    if(
+        !engines.includes(
+            state.engine
+        )
+    ){
+
+        state.engine =
+            engines[0];
+
+    }
+
+
+    fillSelect(
+        "engine",
+        engines,
+        state.engine
+    );
+
+
+    render();
+
+}
+
+
+/* =====================================================
+   MAIN RENDER
+===================================================== */
+
+function render(){
+
+    const parts =
+        getParts();
+
+
+    const codes =
+        getCodes();
+
+
+    document
+        .getElementById(
+            "carTitle"
+        )
+        .textContent =
+
+        `${state.make}
+         ${state.model}`;
+
+
+    document
+        .getElementById(
+            "carSubtitle"
+        )
+        .textContent =
+
+        `السنة: ${state.year}
+         — المحرك: ${state.engine}`;
+
+
+    document
+        .getElementById(
+            "partsCount"
+        )
+        .textContent =
+        parts.length;
+
+
+    document
+        .getElementById(
+            "systemsCount"
+        )
+        .textContent =
+
+        new Set(
+            parts.map(
+                p=>p[0]
+            )
+        ).size;
+
+
+    document
+        .getElementById(
+            "codesCount"
+        )
+        .textContent =
+        codes.length;
+
+
+    const maintenance =
+        JSON.parse(
+            localStorage.getItem(
+                "maintenance"
+            ) || "[]"
+        );
+
+
+    document
+        .getElementById(
+            "maintenanceCount"
+        )
+        .textContent =
+        maintenance.length;
+
+
+    renderSystems();
+
+    renderParts();
+
+    renderCodes();
+
+    renderSpecifications();
+
+    renderMaintenance();
+
+}
+
+
+/* =====================================================
+   RENDER SYSTEMS
+===================================================== */
+
+function renderSystems(){
+
+    const parts =
+        getParts();
+
+
+    const systems = [
+
+        ...new Set(
+            parts.map(
+                p=>p[0]
+            )
+        )
+
+    ];
+
+
+    const container =
+        document.getElementById(
+            "systems"
+        );
+
+
+    container.innerHTML = "";
+
+
+    systems.forEach(
+        system=>{
+
+            const count =
+                parts.filter(
+                    p=>
+                    p[0] === system
+                ).length;
+
+
+            const image =
+                SYSTEM_IMAGES[
+                    system
+                ] ||
+                SYSTEM_IMAGES[
+                    "المحرك"
+                ];
+
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                "system";
+
+
+            card.innerHTML = `
+
+                <img
+                    class="system-image"
+                    src="${image}"
+                    alt="${system}"
+                >
+
+                <div
+                    class="system-info"
+                >
+
+                    <h3>
+                        ${system}
+                    </h3>
+
+                    <div
+                        class="system-count"
+                    >
+
+                        ${count}
+                        قطع
+
+                    </div>
+
+                    <div
+                        class="system-count"
+                    >
+
+                        اضغط لعرض القطع ←
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            card.onclick = ()=>{
+
+                state.system =
+                    state.system === system
+                    ? null
+                    : system;
+
+
+                renderParts();
+
+
+                document
+                    .getElementById(
+                        "parts"
+                    )
+                    .scrollIntoView({
+                        behavior:"smooth"
+                    });
+
+            };
+
+
+            container.appendChild(
+                card
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   RENDER PARTS
+===================================================== */
+
+function renderParts(){
+
+    const query =
+        document
+            .getElementById(
+                "partSearch"
+            )
+            .value
+            .trim()
+            .toLowerCase();
+
+
+    const list =
+        getParts()
+            .filter(
+                part=>{
+
+                    const systemMatch =
+                        !state.system
+                        ||
+                        part[0] ===
+                        state.system;
+
+
+                    const text =
+                        part
+                            .join(" ")
+                            .toLowerCase();
+
+
+                    const searchMatch =
+                        !query
+                        ||
+                        text.includes(
+                            query
+                        );
+
+
+                    return (
+                        systemMatch
+                        &&
+                        searchMatch
+                    );
+
+                }
+            );
+
+
+    const container =
+        document.getElementById(
+            "parts"
+        );
+
+
+    container.innerHTML = "";
+
+
+    list.forEach(
+        part=>{
+
+            const item =
+                document.createElement(
+                    "div"
+                );
+
+
+            item.className =
+                "item";
+
+
+            item.innerHTML = `
+
+                <div class="icon">
+                    ${part[1]}
+                </div>
+
+                <b>
+                    ${part[2]}
+                </b>
+
+                <div class="small">
+                    ${part[0]}
+                </div>
+
+                <div class="small">
+                    📍 ${part[3]}
+                </div>
+
+                <div class="small">
+                    اضغط لعرض التفاصيل →
+                </div>
+
+            `;
+
+
+            item.onclick =
+                ()=>showPart(part);
+
+
+            container.appendChild(
+                item
+            );
+
+        }
+    );
+
+
+    if(!list.length){
+
+        container.innerHTML = `
+
+            <div class="box">
+
+                لا توجد نتائج.
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+   PART DETAIL
+===================================================== */
+
+function showPart(part){
+
+    const detail =
+        document.getElementById(
+            "partDetail"
+        );
+
+
+    detail.classList.remove(
+        "hidden"
+    );
+
+
+    detail.innerHTML = `
+
+        <button
+            class="action"
+            onclick="
+                document
+                .getElementById(
+                    'partDetail'
+                )
+                .classList
+                .add('hidden')
+            "
+        >
+
+            ← العودة
+
+        </button>
+
+
+        <h2>
+
+            ${part[1]}
+            ${part[2]}
+
+        </h2>
+
+
+        <p class="muted">
+
+            ${state.make}
+            ${state.model}
+            —
+            ${state.year}
+            —
+            ${state.engine}
+
+        </p>
+
+
+        <div
+            class="detail-grid"
+        >
+
+
+            <div class="box">
+
+                <h3>
+                    📍 مكان القطعة
+                </h3>
+
+                <p>
+                    ${part[3]}
+                </p>
+
+            </div>
+
+
+            <div class="box">
+
+                <h3>
+                    ⚙️ الوظيفة
+                </h3>
+
+                <p>
+                    ${part[4]}
+                </p>
+
+            </div>
+
+
+            <div class="box">
+
+                <h3>
+                    ⚠️ أعراض التلف
+                </h3>
+
+                <p>
+                    ${part[5]}
+                </p>
+
+            </div>
+
+
+            <div class="box">
+
+                <h3>
+                    🧪 طريقة الفحص
+                </h3>
+
+                <p>
+                    ${part[6]}
+                </p>
+
+            </div>
+
+
+            <div class="box">
+
+                <h3>
+                    🔗 القطع المرتبطة
+                </h3>
+
+                <p>
+                    ${part[7]}
+                </p>
+
+            </div>
+
+
+            <div class="box">
+
+                <h3>
+                    🔩 Torque
+                </h3>
+
+                <p>
+                    ${part[8]}
+                </p>
+
+            </div>
+
+
+            <div class="box">
+
+                <h3>
+                    🔧 خطوات الإصلاح
+                </h3>
+
+                <p>
+
+                    فحص العطل أولاً،
+                    تجهيز الأدوات،
+                    فصل الطاقة عند الحاجة،
+                    فك القطعة حسب
+                    تسلسل المصنع،
+                    تركيب القطعة،
+                    ثم إعادة الفحص.
+
+                </p>
+
+            </div>
+
+
+            <div class="box">
+
+                <h3>
+                    ⚠️ تنبيه
+                </h3>
+
+                <p>
+
+                    Torque ومواصفات
+                    السوائل والقطع تختلف
+                    حسب سنة السيارة
+                    والمحرك والفئة والسوق.
+                    استخدم دليل المصنع.
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+    `;
+
+
+    detail.scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================================
+   DIAGNOSIS
+===================================================== */
+
+const DIAGNOSIS = [
+
+{
+
+icon:"🔑",
+
+title:"السيارة لا تعمل",
+
+steps:[
+
+"افحص البطارية وأقطابها.",
+
+"هل السلف يدور؟ إذا لا، افحص البطارية والسلف والفيوزات.",
+
+"إذا السلف يدور، افحص الوقود.",
+
+"افحص وجود الشرارة.",
+
+"افحص حساس الكرنك وحساس الكامة.",
+
+"اقرأ أكواد OBD.",
+
+"إذا بقي العطل، افحص ضغط المحرك."
+
+]
+
+},
+
+
+{
+
+icon:"🔥",
+
+title:"المحرك يرجف",
+
+steps:[
+
+"اقرأ أكواد الأعطال.",
+
+"افحص البواجي.",
+
+"افحص الكويلات.",
+
+"افحص البخاخات.",
+
+"افحص تسريب الهواء.",
+
+"افحص ضغط الأسطوانات عند الحاجة."
+
+]
+
+},
+
+
+{
+
+icon:"🌡️",
+
+title:"ارتفاع حرارة المحرك",
+
+steps:[
+
+"أوقف السيارة إذا ارتفعت الحرارة لمستوى خطر.",
+
+"لا تفتح غطاء الرديتر والمحرك ساخن.",
+
+"بعد التبريد افحص مستوى سائل التبريد.",
+
+"افحص التسريب.",
+
+"افحص المروحة.",
+
+"افحص الثرموستات وطرمبة الماء."
+
+]
+
+},
+
+
+{
+
+icon:"🐌",
+
+title:"ضعف العزم",
+
+steps:[
+
+"اقرأ أكواد OBD.",
+
+"افحص فلتر الهواء.",
+
+"افحص بوابة الهواء.",
+
+"افحص البواجي والكويلات.",
+
+"افحص ضغط الوقود.",
+
+"افحص البخاخات.",
+
+"افحص نظام العادم."
+
+]
+
+},
+
+
+{
+
+icon:"⛽",
+
+title:"صرفية بنزين عالية",
+
+steps:[
+
+"افحص ضغط الإطارات.",
+
+"افحص فلتر الهواء.",
+
+"افحص حرارة المحرك.",
+
+"افحص O2 وMAF.",
+
+"افحص Fuel Trim.",
+
+"افحص البخاخات."
+
+]
+
+},
+
+
+{
+
+icon:"🔊",
+
+title:"صوت غريب من المحرك",
+
+steps:[
+
+"حدد مصدر الصوت.",
+
+"حدد هل الصوت يظهر والمحرك بارد أو ساخن.",
+
+"افحص مستوى الزيت.",
+
+"افحص السيور والبكرات.",
+
+"افحص طرمبة الماء.",
+
+"إذا كان الصوت طرقاً معدنياً أوقف السيارة وافحصها."
+
+]
+
+}
+
+];
+
+
+function renderDiagnosis(){
+
+    const container =
+        document.getElementById(
+            "diag"
+        );
+
+
+    container.innerHTML = "";
+
+
+    DIAGNOSIS.forEach(
+        (item,index)=>{
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+
+            div.className =
+                "item";
+
+
+            div.innerHTML = `
+
+                <div class="icon">
+                    ${item.icon}
+                </div>
+
+                <b>
+                    ${item.title}
+                </b>
+
+                <div class="small">
+                    ابدأ التشخيص ←
+                </div>
+
+            `;
+
+
+            div.onclick =
+                ()=>showDiagnosis(
+                    index
+                );
+
+
+            container.appendChild(
+                div
+            );
+
+        }
+    );
+
+}
+
+
+function showDiagnosis(index){
+
+    const item =
+        DIAGNOSIS[index];
+
+
+    const detail =
+        document.getElementById(
+            "diagnosisDetail"
+        );
+
+
+    detail.classList.remove(
+        "hidden"
+    );
+
+
+    detail.innerHTML = `
+
+        <button
+            class="action"
+            onclick="
+                document
+                .getElementById(
+                    'diagnosisDetail'
+                )
+                .classList
+                .add('hidden')
+            "
+        >
+
+            ← العودة
+
+        </button>
+
+
+        <h2>
+
+            ${item.icon}
+            ${item.title}
+
+        </h2>
+
+
+        <p class="muted">
+
+            ${state.make}
+            ${state.model}
+            —
+            ${state.year}
+            —
+            ${state.engine}
+
+        </p>
+
+
+        ${
+            item.steps
+                .map(
+                    (step,index)=>`
+
+                        <div
+                            class="step"
+                        >
+
+                            <div
+                                class="number"
+                            >
+
+                                ${index+1}
+
+                            </div>
+
+                            <div>
+
+                                ${step}
+
+                            </div>
+
+                        </div>
+
+                    `
+                )
+                .join("")
+        }
+
+
+        <div class="box">
+
+            <h3>
+                💡 ملاحظة هندسية
+            </h3>
+
+            <p>
+
+                ابدأ بالقياس والفحص
+                قبل تغيير أي قطعة.
+
+            </p>
+
+        </div>
+
+    `;
+
+
+    detail.scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================================
+   OBD
+===================================================== */
+
+function renderCodes(){
+
+    const query =
+        document
+            .getElementById(
+                "obdSearch"
+            )
+            .value
+            .trim()
+            .toUpperCase();
+
+
+    const list =
+        getCodes()
+            .filter(
+                code=>
+
+                    !query
+                    ||
+                    code[0]
+                        .includes(
+                            query
+                        )
+                    ||
+                    code[1]
+                        .toUpperCase()
+                        .includes(
+                            query
+                        )
+
+            );
+
+
+    const container =
+        document.getElementById(
+            "codes"
+        );
+
+
+    container.innerHTML = "";
+
+
+    list.forEach(
+        code=>{
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+
+            div.className =
+                "item";
+
+
+            div.innerHTML = `
+
+                <div class="icon">
+                    💻
+                </div>
+
+                <b>
+                    ${code[0]}
+                </b>
+
+                <div class="small">
+                    ${code[1]}
+                </div>
+
+            `;
+
+
+            div.onclick =
+                ()=>showCode(
+                    code
+                );
+
+
+            container.appendChild(
+                div
+            );
+
+        }
+    );
+
+
+    if(!list.length){
+
+        container.innerHTML = `
+
+            <div class="box">
+
+                لا توجد أكواد
+                مسجلة لهذه السيارة
+                حالياً.
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+function showCode(code){
+
+    const detail =
+        document.getElementById(
+            "obdDetail"
+        );
+
+
+    detail.classList.remove(
+        "hidden"
+    );
+
+
+    detail.innerHTML = `
+
+        <button
+            class="action"
+            onclick="
+                document
+                .getElementById(
+                    'obdDetail'
+                )
+                .classList
+                .add('hidden')
+            "
+        >
+
+            ← العودة
+
+        </button>
+
+
+        <h2>
+            💻 ${code[0]}
+        </h2>
+
+
+        <p class="muted">
+
+            ${state.make}
+            ${state.model}
+            —
+            ${state.year}
+            —
+            ${state.engine}
+
+        </p>
+
+
+        <div
+            class="detail-grid"
+        >
+
+
+            <div class="box">
+
+                <h3>
+                    📋 معنى الكود
+                </h3>
+
+                <p>
+                    ${code[1]}
+                </p>
+
+            </div>
+
+
+            <div class="box">
+
+                <h3>
+                    ⚠️ الأسباب المحتملة
+                </h3>
+
+                <p>
+                    ${code[2]}
+                </p>
+
+            </div>
+
+
+            <div class="box">
+
+                <h3>
+                    🧪 طريقة التشخيص
+                </h3>
+
+                <p>
+                    ${code[3]}
+                </p>
+
+            </div>
+
+
+            <div class="box">
+
+                <h3>
+                    🚨 درجة الخطورة
+                </h3>
+
+                <p>
+                    ${code[4]}
+                </p>
+
+            </div>
+
+
+        </div>
+
+    `;
+
+
+    detail.scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================================
+   SPECIFICATIONS
+===================================================== */
+
+function renderSpecifications(){
+
+    const years =
+        getYears();
+
+
+    const engines =
+        getEngines();
+
+
+    const boxes = [
+
+        [
+            "🏭 الشركة",
+            state.make
+        ],
+
+        [
+            "🚘 الموديل",
+            state.model
+        ],
+
+        [
+            "📅 السنة",
+            state.year
+        ],
+
+        [
+            "🔥 محرك السنة المختارة",
+            state.engine
+        ],
+
+        [
+            "📅 سنوات الموديل",
+            years.join("، ")
+        ],
+
+        [
+            "⚙️ محركات هذه السنة",
+            engines.join("، ")
+        ],
+
+        [
+            "🔧 عدد القطع",
+            getParts().length
+        ],
+
+        [
+            "💻 أكواد OBD",
+            getCodes().length
+        ]
+
+    ];
+
+
+    document
+        .getElementById(
+            "specificationBoxes"
+        )
+        .innerHTML =
+
+        boxes
+            .map(
+                item=>`
+
+                    <div class="box">
+
+                        <h3>
+                            ${item[0]}
+                        </h3>
+
+                        <p>
+                            ${item[1]}
+                        </p>
+
+                    </div>
+
+                `
+            )
+            .join("");
+
+}
+
+
+/* =====================================================
+   MAINTENANCE
+===================================================== */
+
+function renderMaintenance(){
+
+    const list =
+        JSON.parse(
+            localStorage.getItem(
+                "maintenance"
+            ) || "[]"
+        );
+
+
+    const container =
+        document.getElementById(
+            "maintenanceList"
+        );
+
+
+    if(!list.length){
+
+        container.innerHTML = `
+
+            <p class="muted">
+
+                لا يوجد سجل صيانة.
+
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+
+        list
+            .map(
+                (item,index)=>`
+
+                    <div
+                        class="box"
+                        style="
+                            margin-bottom:10px
+                        "
+                    >
+
+                        <b>
+                            ${item.type}
+                        </b>
+
+
+                        <div class="small">
+
+                            السيارة:
+                            ${item.car}
+
+                            <br>
+
+                            الكيلومترات:
+                            ${item.km || "—"}
+
+                            <br>
+
+                            التاريخ:
+                            ${item.date || "—"}
+
+                        </div>
+
+
+                        <button
+                            class="action danger"
+                            style="
+                                margin-top:10px
+                            "
+                            onclick="
+                                deleteMaintenance(
+                                    ${index}
+                                )
+                            "
+                        >
+
+                            حذف
+
+                        </button>
+
+                    </div>
+
+                `
+            )
+            .join("");
+
+}
+
+
+function deleteMaintenance(index){
+
+    const list =
+        JSON.parse(
+            localStorage.getItem(
+                "maintenance"
+            ) || "[]"
+        );
+
+
+    list.splice(
+        index,
+        1
+    );
+
+
+    localStorage.setItem(
+        "maintenance",
+        JSON.stringify(list)
+    );
+
+
+    render();
+
+}
+
+
+document
+    .getElementById(
+        "addMaintenance"
+    )
+    .onclick=function(){
+
+        const type =
+            document
+                .getElementById(
+                    "maintenanceType"
+                )
+                .value
+                .trim();
+
+
+        if(!type){
+
+            alert(
+                "اكتب نوع الصيانة أولاً."
+            );
+
+            return;
+
+        }
+
+
+        const list =
+            JSON.parse(
+                localStorage.getItem(
+                    "maintenance"
+                ) || "[]"
+            );
+
+
+        list.unshift({
+
+            type:type,
+
+            km:
+                document
+                    .getElementById(
+                        "maintenanceKm"
+                    )
+                    .value,
+
+            date:
+                document
+                    .getElementById(
+                        "maintenanceDate"
+                    )
+                    .value,
+
+            car:
+                `${state.make}
+                 ${state.model}
+                 ${state.year}
+                 ${state.engine}`
+
+        });
+
+
+        localStorage.setItem(
+            "maintenance",
+            JSON.stringify(list)
+        );
+
+
+        document
+            .getElementById(
+                "maintenanceType"
+            )
+            .value="";
+
+
+        document
+            .getElementById(
+                "maintenanceKm"
+            )
+            .value="";
+
+
+        render();
+
+    };
+
+
+/* =====================================================
+   CAR CHANGE EVENTS
+===================================================== */
+
+document
+    .getElementById(
+        "make"
+    )
+    .onchange=function(){
+
+        state.make =
+            this.value;
+
+
+        state.model =
+            Object.keys(
+                DB[state.make]
+            )[0];
+
+
+        state.year =
+            Object.keys(
+                DB[state.make]
+                [state.model]
+            )[0];
+
+
+        state.engine =
+            DB[state.make]
+            [state.model]
+            [state.year][0];
+
+
+        state.system =
+            null;
+
+
+        loadModels();
+
+    };
+
+
+document
+    .getElementById(
+        "model"
+    )
+    .onchange=function(){
+
+        state.model =
+            this.value;
+
+
+        state.year =
+            Object.keys(
+                DB[state.make]
+                [state.model]
+            )[0];
+
+
+        state.engine =
+            DB[state.make]
+            [state.model]
+            [state.year][0];
+
+
+        state.system =
+            null;
+
+
+        loadYears();
+
+    };
+
+
+document
+    .getElementById(
+        "year"
+    )
+    .onchange=function(){
+
+        state.year =
+            this.value;
+
+
+        /*
+         * الإصلاح المهم:
+         * عند تغيير السنة يتم تغيير
+         * قائمة المحركات مباشرة.
+         */
+
+        const engines =
+            getEngines();
+
+
+        state.engine =
+            engines[0];
+
+
+        loadEngines();
+
+    };
+
+
+document
+    .getElementById(
+        "engine"
+    )
+    .onchange=function(){
+
+        state.engine =
+            this.value;
+
+
+        render();
+
+    };
+
+
+document
+    .getElementById(
+        "partSearch"
+    )
+    .oninput =
+    renderParts;
+
+
+document
+    .getElementById(
+        "obdSearch"
+    )
+    .oninput =
+    renderCodes;
+
+
+/* =====================================================
+   TABS
+===================================================== */
+
+document
+    .querySelectorAll(
+        ".tabs button"
+    )
+    .forEach(
+        button=>{
+
+            button.onclick=function(){
+
+                document
+                    .querySelectorAll(
+                        ".tabs button"
+                    )
+                    .forEach(
+                        b=>
+                        b.classList
+                        .remove(
+                            "active"
+                        )
+                    );
+
+
+                button.classList.add(
+                    "active"
+                );
+
+
+                document
+                    .querySelectorAll(
+                        ".page"
+                    )
+                    .forEach(
+                        page=>
+                        page.classList
+                        .add(
+                            "hidden"
+                        )
+                    );
+
+
+                document
+                    .getElementById(
+                        button.dataset.page
+                    )
+                    .classList
+                    .remove(
+                        "hidden"
+                    );
+
+
+                window.scrollTo(
+                    0,
+                    0
+                );
+
+            };
+
+        }
+    );
+
+
+/* =====================================================
+   START
+===================================================== */
+
+loadMakes();
+
+renderDiagnosis();
+
+render();
+
+</script>
+
+
+</body>
+
+</html>
